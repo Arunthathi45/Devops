@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Motivation Quotes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #ff9a00, #ff6b6b, #a8edea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .quotes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .quote-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .quote-card:nth-child(1) { animation-delay: 0.2s; }
+        .quote-card:nth-child(2) { animation-delay: 0.4s; }
+        .quote-card:nth-child(3) { animation-delay: 0.6s; }
+        .quote-card:nth-child(4) { animation-delay: 0.8s; }
+        .quote-card:nth-child(5) { animation-delay: 1.0s; }
+        .quote-card:nth-child(6) { animation-delay: 1.2s; }
+        
+        .quote-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .quote-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .quote-text::before {
+            content: "“";
+            position: absolute;
+            left: -10px;
+            top: -15px;
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .quote-author {
+            font-weight: bold;
+            text-align: right;
+            color: #ffd32a;
+            font-size: 1.1rem;
+        }
+        
+        .quote-icon {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .controls {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #ff6b6b, #ff9a00);
+            border: none;
+            color: white;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes colorChange {
+            0% { color: #ff6b6b; }
+            25% { color: #ff9a00; }
+            50% { color: #a8edea; }
+            75% { color: #ffd32a; }
+            100% { color: #ff6b6b; }
+        }
+        
+        /* Color themes for each card */
+        .card-1 .quote-icon { color: #ff6b6b; }
+        .card-2 .quote-icon { color: #ff9a00; }
+        .card-3 .quote-icon { color: #a8edea; }
+        .card-4 .quote-icon { color: #ffd32a; }
+        .card-5 .quote-icon { color: #78e08f; }
+        .card-6 .quote-icon { color: #fd79a8; }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .quotes-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .quote-text {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Special animation for new quote */
+        .new-quote {
+            animation: highlight 1s ease;
+        }
+        
+        @keyframes highlight {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(255, 107, 107, 0.5);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-quote-left"></i> Motivation Quotes <i class="fas fa-quote-right"></i></h1>
+            <p class="subtitle">Inspirational quotes with colorful animations to boost your day and energize your spirit</p>
+        </header>
+        
+        <div class="quotes-container" id="quotesContainer">
+            <!-- Quotes will be loaded here by JavaScript -->
+        </div>
+        
+        <div class="controls">
+            <button class="btn" id="newQuoteBtn">
+                <i class="fas fa-sync-alt"></i> New Random Quote
+            </button>
+            <button class="btn" id="animateAllBtn">
+                <i class="fas fa-play-circle"></i> Animate All Quotes
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>Made By Arunthathi D | Colorful Motivation Quotes Gallery</p>
+            <p>Refresh the page or click "New Random Quote" for more inspiration!</p>
+        </div>
+    </div>
+
+    <script>
+        // Array of motivational quotes with authors
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs",
+                icon: "fas fa-heart"
+            },
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt",
+                icon: "fas fa-brain"
+            },
+            {
+                text: "The future depends on what you do today.",
+                author: "Mahatma Gandhi",
+                icon: "fas fa-rocket"
+            },
+            {
+                text: "It always seems impossible until it's done.",
+                author: "Nelson Mandela",
+                icon: "fas fa-flag-checkered"
+            },
+            {
+                text: "Don't watch the clock; do what it does. Keep going.",
+                author: "Sam Levenson",
+                icon: "fas fa-clock"
+            },
+            {
+                text: "The only limit to our realization of tomorrow will be our doubts of today.",
+                author: "Franklin D. Roosevelt",
+                icon: "fas fa-infinity"
+            },
+            {
+                text: "Your time is limited, don't waste it living someone else's life.",
+                author: "Steve Jobs",
+                icon: "fas fa-hourglass-half"
+            },
+            {
+                text: "The way to get started is to quit talking and begin doing.",
+                author: "Walt Disney",
+                icon: "fas fa-play"
+            },
+            {
+                text: "If you can dream it, you can do it.",
+                author: "Walt Disney",
+                icon: "fas fa-dream"
+            },
+            {
+                text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+                author: "Winston Churchill",
+                icon: "fas fa-trophy"
+            },
+            {
+                text: "The harder I work, the more luck I seem to have.",
+                author: "Thomas Jefferson",
+                icon: "fas fa-dice"
+            },
+            {
+                text: "Don't be pushed around by the fears in your mind. Be led by the dreams in your heart.",
+                author: "Roy T. Bennett",
+                icon: "fas fa-cloud"
+            }
+        ];
+
+        // Get DOM elements
+        const quotesContainer = document.getElementById('quotesContainer');
+        const newQuoteBtn = document.getElementById('newQuoteBtn');
+        const animateAllBtn = document.getElementById('animateAllBtn');
+
+        // Function to display quotes
+        function displayQuotes(quoteList) {
+            quotesContainer.innerHTML = '';
+            
+            quoteList.forEach((quote, index) => {
+                const card = document.createElement('div');
+                card.className = `quote-card card-${(index % 6) + 1}`;
+                
+                card.innerHTML = `
+                    <div class="quote-icon">
+                        <i class="${quote.icon}"></i>
+                    </div>
+                    <p class="quote-text">${quote.text}</p>
+                    <p class="quote-author">— ${quote.author}</p>
+                `;
+                
+                quotesContainer.appendChild(card);
+            });
+        }
+
+        // Function to get random quotes
+        function getRandomQuotes(count) {
+            const shuffled = [...quotes].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // Function to add a new random quote
+        function addNewRandomQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            const cards = document.querySelectorAll('.quote-card');
+            const randomCard = cards[Math.floor(Math.random() * cards.length)];
+            
+            // Update the random card with new quote
+            randomCard.innerHTML = `
+                <div class="quote-icon">
+                    <i class="${randomQuote.icon}"></i>
+                </div>
+                <p class="quote-text">${randomQuote.text}</p>
+                <p class="quote-author">— ${randomQuote.author}</p>
+            `;
+            
+            // Add animation class
+            randomCard.classList.add('new-quote');
+            
+            // Remove animation class after animation completes
+            setTimeout(() => {
+                randomCard.classList.remove('new-quote');
+            }, 1000);
+        }
+
+        // Function to animate all quotes
+        function animateAllQuotes() {
+            const cards = document.querySelectorAll('.quote-card');
+            
+            cards.forEach((card, index) => {
+                // Reset animation
+                card.style.animation = 'none';
+                
+                // Trigger reflow to restart animation
+                void card.offsetWidth;
+                
+                // Apply new animation with delay
+                card.style.animation = `fadeInUp 0.8s ease forwards ${index * 0.1}s`;
+                
+                // Add hover effect temporarily
+                card.style.transform = 'translateY(-10px)';
+                card.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.3)';
+                
+                // Reset after animation
+                setTimeout(() => {
+                    card.style.transform = '';
+                    card.style.boxShadow = '';
+                }, 1000 + (index * 100));
+            });
+        }
+
+        // Event listeners
+        newQuoteBtn.addEventListener('click', addNewRandomQuote);
+        animateAllBtn.addEventListener('click', animateAllQuotes);
+
+        // Initialize with 6 random quotes
+        displayQuotes(getRandomQuotes(6));
+    </script>
+</body>
+</html>
